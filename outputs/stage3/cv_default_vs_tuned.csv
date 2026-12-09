@@ -1,0 +1,13 @@
+subset,model,CV RMSE default,CV RMSE tuned
+FD001,Ridge regression,16.58,16.57
+FD001,Random forest,12.57,12.54
+FD001,Gradient boosting,12.09,12.03
+FD002,Ridge regression,17.59,17.59
+FD002,Random forest,14.12,14.08
+FD002,Gradient boosting,13.73,13.54
+FD003,Ridge regression,16.48,16.48
+FD003,Random forest,10.88,10.82
+FD003,Gradient boosting,10.51,10.42
+FD004,Ridge regression,18.52,18.52
+FD004,Random forest,13.51,13.48
+FD004,Gradient boosting,13.36,13.25

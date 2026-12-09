@@ -1,0 +1,114 @@
+
+=== Data quality ===
+     subset  rows  engines  missing values  duplicate rows  non-consecutive cycles
+train_FD001 20631      100               0               0                       0
+ test_FD001 13096      100               0               0                       0
+train_FD002 53759      260               0               0                       0
+ test_FD002 33991      259               0               0                       0
+train_FD003 24720      100               0               0                       0
+ test_FD003 16596      100               0               0                       0
+train_FD004 61249      249               0               0                       0
+ test_FD004 41214      248               0               0                       0
+
+Flat sensors FD001: ['s1', 's5', 's6', 's10', 's16', 's18', 's19']
+Flat sensors FD003: ['s1', 's5', 's16', 's18', 's19']
+Dropped everywhere: ['s1', 's5', 's6', 's10', 's16', 's18', 's19']  ->  14 sensors kept: ['s2', 's3', 's4', 's7', 's8', 's9', 's11', 's12', 's13', 's14', 's15', 's17', 's20', 's21']
+
+Shortest test history per subset: {'FD001': 31, 'FD002': 21, 'FD003': 38, 'FD004': 19}
+
+All sanity tests passed.
+
+Features ready (1s)
+  FD001 Ridge regression   CV RMSE 16.58 -> 16.57  (2s)  {'ridge__alpha': 4.135997393839888}
+  FD001 Random forest      CV RMSE 12.57 -> 12.54  (67s)  {'max_depth': 15, 'max_features': 0.379753950286893, 'max_samples': 0.5, 'min_samples_leaf': 2, 'n_estimators': 300}
+  FD001 Gradient boosting  CV RMSE 12.09 -> 12.03  (36s)  {'l2_regularization': 0.7483743359184158, 'learning_rate': 0.0194646587780028, 'max_iter': 473, 'max_leaf_nodes': 30, 'min_samples_leaf': 125}
+  FD002 Ridge regression   CV RMSE 17.59 -> 17.59  (1s)  {}
+  FD002 Random forest      CV RMSE 14.12 -> 14.08  (210s)  {'max_depth': None, 'max_features': 0.5084669984373784, 'max_samples': 0.5, 'min_samples_leaf': 10, 'n_estimators': 300}
+  FD002 Gradient boosting  CV RMSE 13.73 -> 13.54  (63s)  {'l2_regularization': 0.7483743359184158, 'learning_rate': 0.0194646587780028, 'max_iter': 473, 'max_leaf_nodes': 30, 'min_samples_leaf': 125}
+  FD003 Ridge regression   CV RMSE 16.48 -> 16.48  (1s)  {}
+  FD003 Random forest      CV RMSE 10.88 -> 10.82  (88s)  {'max_depth': None, 'max_features': 0.4964223091125092, 'max_samples': 0.5, 'min_samples_leaf': 4, 'n_estimators': 300}
+  FD003 Gradient boosting  CV RMSE 10.51 -> 10.42  (41s)  {'l2_regularization': 2.1192752427908985, 'learning_rate': 0.061508588472471155, 'max_iter': 321, 'max_leaf_nodes': 21, 'min_samples_leaf': 51}
+  FD004 Ridge regression   CV RMSE 18.52 -> 18.52  (1s)  {'ridge__alpha': 0.1998246739232945}
+  FD004 Random forest      CV RMSE 13.51 -> 13.48  (263s)  {'max_depth': None, 'max_features': 0.4964223091125092, 'max_samples': 0.5, 'min_samples_leaf': 4, 'n_estimators': 300}
+  FD004 Gradient boosting  CV RMSE 13.36 -> 13.25  (70s)  {'l2_regularization': 0.7483743359184158, 'learning_rate': 0.0194646587780028, 'max_iter': 473, 'max_leaf_nodes': 30, 'min_samples_leaf': 125}
+
+=== Engine-grouped 5-fold CV RMSE (capped target), default vs tuned ===
+subset             model  CV RMSE default  CV RMSE tuned
+ FD001  Ridge regression            16.58          16.57
+ FD001     Random forest            12.57          12.54
+ FD001 Gradient boosting            12.09          12.03
+ FD002  Ridge regression            17.59          17.59
+ FD002     Random forest            14.12          14.08
+ FD002 Gradient boosting            13.73          13.54
+ FD003  Ridge regression            16.48          16.48
+ FD003     Random forest            10.88          10.82
+ FD003 Gradient boosting            10.51          10.42
+ FD004  Ridge regression            18.52          18.52
+ FD004     Random forest            13.51          13.48
+ FD004 Gradient boosting            13.36          13.25
+
+=== RUL cap by validation (tuned GB, test-like CV vs true RUL) (29s) ===
+     FD001  FD002  FD003  FD004
+cap                            
+100  17.64  19.53  17.83  19.77
+115  15.02  17.39  14.53  17.04
+125  14.82  17.31  14.13  16.59
+135  14.96  17.76  14.24  16.98
+150  16.19  18.99  15.58  18.47
+Chosen cap per subset: {'FD001': 125, 'FD002': 125, 'FD003': 125, 'FD004': 125}
+FD001 test evaluation done (886s)
+FD002 test evaluation done (913s)
+FD003 test evaluation done (928s)
+FD004 test evaluation done (966s)
+
+=== Test RMSE (cycles), last cycle of each test engine ===
+subset                                 FD001  FD002  FD003  FD004
+method                                                           
+Mean RUL (naive)                        43.1   54.1   45.1   54.9
+Ridge regression | default (cap 125)    17.2   28.6   18.3   30.9
+Ridge regression | tuned (cap 125)      17.3   28.6   18.3   30.9
+Ridge regression | tuned + CV cap       17.3   28.6   18.3   30.9
+Random forest | default (cap 125)       13.5   25.8   15.5   26.5
+Random forest | tuned (cap 125)         13.4   25.7   15.0   26.5
+Random forest | tuned + CV cap          13.4   25.7   15.0   26.5
+Gradient boosting | default (cap 125)   12.7   25.5   14.2   25.8
+Gradient boosting | tuned (cap 125)     12.8   25.5   14.2   26.0
+Gradient boosting | tuned + CV cap      12.8   25.5   14.2   26.0
+
+=== NASA score (lower is better) ===
+subset                                   FD001     FD002    FD003     FD004
+method                                                                     
+Mean RUL (naive)                       33629.0  153229.0  57950.0  189683.0
+Ridge regression | default (cap 125)     437.0   11504.0    578.0    8551.0
+Ridge regression | tuned (cap 125)       440.0   11504.0    578.0    8553.0
+Ridge regression | tuned + CV cap        440.0   11504.0    578.0    8553.0
+Random forest | default (cap 125)        249.0    7073.0    500.0    4749.0
+Random forest | tuned (cap 125)          245.0    6749.0    401.0    4694.0
+Random forest | tuned + CV cap           245.0    6749.0    401.0    4694.0
+Gradient boosting | default (cap 125)    219.0    7170.0    330.0    4654.0
+Gradient boosting | tuned (cap 125)      226.0    6903.0    319.0    4707.0
+Gradient boosting | tuned + CV cap       226.0    6903.0    319.0    4707.0
+
+=== Where the error remains (tuned gradient boosting, CV cap) ===
+        RMSE true<= 125  RMSE true> 125  % engines > 125  % late predictions  RMSE (<50 cycles seen)
+subset                                                                                              
+FD001              11.4            20.9             11.0                56.0                    17.2
+FD002              13.2            48.4             22.0                44.4                    29.7
+FD003              11.9            23.5             15.0                50.0                    17.5
+FD004              14.2            44.3             27.0                48.0                    39.5
+
+=== Literature baseline vs ours (test RMSE) ===
+                                 FD001  FD002  FD003  FD004
+Ours: mean RUL (naive)            43.1   54.1   45.1   54.9
+SVR (Babu et al., 2016)           21.0   42.0   21.0   45.3
+RVR (Babu et al., 2016)           23.8   31.3   22.4   34.3
+CNN (Babu et al., 2016)           18.4   30.3   19.8   29.2
+Ours: Ridge regression (tuned)    17.3   28.6   18.3   30.9
+LSTM (Zheng et al., 2017)         16.1   24.5   16.2   28.2
+Ours: Random forest (tuned)       13.4   25.7   15.0   26.5
+Ours: Gradient boosting (tuned)   12.8   25.5   14.2   26.0
+DCNN (Li et al., 2018)            12.6   22.4   12.6   23.3
+Rank of our best model per subset (1 = best of 9 rows): {'FD001': 2, 'FD002': 3, 'FD003': 2, 'FD004': 2}
+
+Saved CSV files to /Users/wwegiel/Machine_Learning/outputs/stage3  (total 966s)
+Saved charts.

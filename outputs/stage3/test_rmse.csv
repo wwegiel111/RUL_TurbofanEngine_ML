@@ -1,0 +1,11 @@
+method,FD001,FD002,FD003,FD004
+Mean RUL (naive),43.1,54.1,45.1,54.9
+Ridge regression | default (cap 125),17.2,28.6,18.3,30.9
+Ridge regression | tuned (cap 125),17.3,28.6,18.3,30.9
+Ridge regression | tuned + CV cap,17.3,28.6,18.3,30.9
+Random forest | default (cap 125),13.5,25.8,15.5,26.5
+Random forest | tuned (cap 125),13.4,25.7,15.0,26.5
+Random forest | tuned + CV cap,13.4,25.7,15.0,26.5
+Gradient boosting | default (cap 125),12.7,25.5,14.2,25.8
+Gradient boosting | tuned (cap 125),12.8,25.5,14.2,26.0
+Gradient boosting | tuned + CV cap,12.8,25.5,14.2,26.0

@@ -1,0 +1,10 @@
+,FD001,FD002,FD003,FD004
+Ours: mean RUL (naive),43.1,54.1,45.1,54.9
+"SVR (Babu et al., 2016)",21.0,42.0,21.0,45.3
+"RVR (Babu et al., 2016)",23.8,31.3,22.4,34.3
+"CNN (Babu et al., 2016)",18.4,30.3,19.8,29.2
+Ours: Ridge regression (tuned),17.3,28.6,18.3,30.9
+"LSTM (Zheng et al., 2017)",16.1,24.5,16.2,28.2
+Ours: Random forest (tuned),13.4,25.7,15.0,26.5
+Ours: Gradient boosting (tuned),12.8,25.5,14.2,26.0
+"DCNN (Li et al., 2018)",12.6,22.4,12.6,23.3

@@ -1,0 +1,150 @@
+{
+  "best_params": {
+    "FD001": {
+      "linear": {
+        "ridge__alpha": 4.135997393839888
+      },
+      "random_forest": {
+        "max_depth": 15,
+        "max_features": 0.379753950286893,
+        "max_samples": 0.5,
+        "min_samples_leaf": 2,
+        "n_estimators": 300
+      },
+      "gradient_boosting": {
+        "l2_regularization": 0.7483743359184158,
+        "learning_rate": 0.0194646587780028,
+        "max_iter": 473,
+        "max_leaf_nodes": 30,
+        "min_samples_leaf": 125
+      }
+    },
+    "FD002": {
+      "linear": {},
+      "random_forest": {
+        "max_depth": null,
+        "max_features": 0.5084669984373784,
+        "max_samples": 0.5,
+        "min_samples_leaf": 10,
+        "n_estimators": 300
+      },
+      "gradient_boosting": {
+        "l2_regularization": 0.7483743359184158,
+        "learning_rate": 0.0194646587780028,
+        "max_iter": 473,
+        "max_leaf_nodes": 30,
+        "min_samples_leaf": 125
+      }
+    },
+    "FD003": {
+      "linear": {},
+      "random_forest": {
+        "max_depth": null,
+        "max_features": 0.4964223091125092,
+        "max_samples": 0.5,
+        "min_samples_leaf": 4,
+        "n_estimators": 300
+      },
+      "gradient_boosting": {
+        "l2_regularization": 2.1192752427908985,
+        "learning_rate": 0.061508588472471155,
+        "max_iter": 321,
+        "max_leaf_nodes": 21,
+        "min_samples_leaf": 51
+      }
+    },
+    "FD004": {
+      "linear": {
+        "ridge__alpha": 0.1998246739232945
+      },
+      "random_forest": {
+        "max_depth": null,
+        "max_features": 0.4964223091125092,
+        "max_samples": 0.5,
+        "min_samples_leaf": 4,
+        "n_estimators": 300
+      },
+      "gradient_boosting": {
+        "l2_regularization": 0.7483743359184158,
+        "learning_rate": 0.0194646587780028,
+        "max_iter": 473,
+        "max_leaf_nodes": 30,
+        "min_samples_leaf": 125
+      }
+    }
+  },
+  "cv_rows": [
+    {
+      "subset": "FD001",
+      "model": "Ridge regression",
+      "CV RMSE default": 16.577008759010845,
+      "CV RMSE tuned": 16.572761700540042
+    },
+    {
+      "subset": "FD001",
+      "model": "Random forest",
+      "CV RMSE default": 12.567564172962781,
+      "CV RMSE tuned": 12.536012162623999
+    },
+    {
+      "subset": "FD001",
+      "model": "Gradient boosting",
+      "CV RMSE default": 12.086352436304932,
+      "CV RMSE tuned": 12.025223522368396
+    },
+    {
+      "subset": "FD002",
+      "model": "Ridge regression",
+      "CV RMSE default": 17.59387795516991,
+      "CV RMSE tuned": 17.59387795516991
+    },
+    {
+      "subset": "FD002",
+      "model": "Random forest",
+      "CV RMSE default": 14.122496725361492,
+      "CV RMSE tuned": 14.080160835144108
+    },
+    {
+      "subset": "FD002",
+      "model": "Gradient boosting",
+      "CV RMSE default": 13.734770172879575,
+      "CV RMSE tuned": 13.535255015889902
+    },
+    {
+      "subset": "FD003",
+      "model": "Ridge regression",
+      "CV RMSE default": 16.479139990364306,
+      "CV RMSE tuned": 16.479139990364306
+    },
+    {
+      "subset": "FD003",
+      "model": "Random forest",
+      "CV RMSE default": 10.884497884518257,
+      "CV RMSE tuned": 10.823847058743981
+    },
+    {
+      "subset": "FD003",
+      "model": "Gradient boosting",
+      "CV RMSE default": 10.513744086976411,
+      "CV RMSE tuned": 10.424091748710381
+    },
+    {
+      "subset": "FD004",
+      "model": "Ridge regression",
+      "CV RMSE default": 18.524590208697603,
+      "CV RMSE tuned": 18.524550357574988
+    },
+    {
+      "subset": "FD004",
+      "model": "Random forest",
+      "CV RMSE default": 13.506285879666013,
+      "CV RMSE tuned": 13.477014728590396
+    },
+    {
+      "subset": "FD004",
+      "model": "Gradient boosting",
+      "CV RMSE default": 13.364312823664761,
+      "CV RMSE tuned": 13.24968828130343
+    }
+  ]
+}

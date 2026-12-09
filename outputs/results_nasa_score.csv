@@ -1,0 +1,6 @@
+method,FD001,FD002,FD003,FD004
+Mean RUL (constant),33629.0,153229.0,57950.0,189683.0
+Linear - current cycle,1291.0,14792.0,2541.0,14987.0
+Linear - 30-cycle window,438.0,11499.0,577.0,8549.0
+Random forest - window,249.0,7073.0,500.0,4749.0
+Gradient boosting - window,219.0,7170.0,330.0,4654.0
